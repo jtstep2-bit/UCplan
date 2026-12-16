@@ -767,7 +767,7 @@ table.yr td.sum{text-align:center;font-weight:600;background:var(--paper);min-wi
 </head>
 <body>
 <header>
-  <div><h1>차기 대학발전계획 과제정의서 <span class="ver" title="화면 버전 — 배포가 최신인지 확인용">v10.40</span></h1><div class="sub">2027–2031 추진과제별 과제정의서를 작성합니다. 현행 과제의 목표와 달성 결과를 옆에서 참고하세요.</div></div>
+  <div><h1>차기 대학발전계획 과제정의서 <span class="ver" title="화면 버전 — 배포가 최신인지 확인용">v10.41</span></h1><div class="sub">2027–2031 추진과제별 과제정의서를 작성합니다. 현행 과제의 목표와 달성 결과를 옆에서 참고하세요.</div></div>
   <div class="hdr-r"><button type="button" class="btn ghost helpbtn" id="helpBtn" title="데모 영상과 사용 가이드">▶ 사용법</button>
   <button type="button" class="btn ghost admbtn" id="admBtn" title="검토·승인 등 관리 기능">관리자</button>
   <label class="deptpick">부서 <select id="dept"><option value="">전체 부서</option></select></label></div>
@@ -990,7 +990,7 @@ function renderHome(){
         const hit = S.dir && p.dirs && p.dirs[S.dir];
         const cls = S.dir ? (hit ? 'hit' : 'dim') : (fOn ? (mine ? 'mine' : 'dim') : '');
         h += `<button type="button" class="pp ${cls}" data-id="${esc(pid)}" ${hit ? `style="--hc:${DCOL[S.dir]}"` : ''}>
-          <span class="t">${esc(p.no)} ${esc(p.name)}${RV() ? `<span class="tin">${codes.map(c => `<span class="dc ${c===p.rep?'rep':''} ${c===S.dept?'me':''}">${esc(abbr(c))}</span>`).join('')}${dnsOf(p.dirs)}</span>` : ''}</span>
+          <span class="t">${esc(p.no)} ${esc(p.name)}${RV() ? `<span class="tin">${codes.map(c => `<span class="dc ${c===p.rep?'rep':''} ${c===S.dept?'me':''}">${esc(abbr(c))}</span>`).join('')}${dnsOf(p.dirs)}${p.rv ? `<span class="rvtag${isAdm() && p.rvOpen ? ' open' : ''}" title="추진과제·실행과제에 달린 검토의견">의견 ${p.rv}${isAdm() && p.rvOpen ? ` · 미처리 ${p.rvOpen}` : ''}</span>` : ''}</span>` : ''}</span>
           ${RV() ? `</button>`
           : `${dnsOf(p.dirs) ? `<span class="m" style="margin-top:4px">${dnsOf(p.dirs)}</span>` : ''}
           <span class="m"><span class="st ${esc(stKey(p))}">${esc(stKey(p))}</span>${codes.map(c => `<span class="dc ${c===p.rep?'rep':''} ${c===S.dept?'me':''}">${esc(abbr(c))}</span>`).join('')}</span></button>`}`;
@@ -1550,7 +1550,8 @@ $('#detail').addEventListener('click', e => {
     if (!confirm('이 검토의견을 지울까요?')) return;
     const id = del.dataset.rvDel;
     run('apiReviewDelete', { id, dept: S.dept, adm: S.adm }).then(() => {
-      const i = ls.findIndex(r => r.id === id); if (i >= 0) ls.splice(i, 1); refresh(); toast('검토의견을 지웠습니다');
+      const i = ls.findIndex(r => r.id === id), gone = i >= 0 ? ls[i] : null; if (i >= 0) ls.splice(i, 1); refresh(); toast('검토의견을 지웠습니다');
+      if (!hp && S.detail) { const it = (S.list || []).find(p => p.pid === S.detail.push.pid); if (it) { it.rv = Math.max(0, (it.rv || 0) - 1); if (gone && gone.state === '접수') it.rvOpen = Math.max(0, (it.rvOpen || 0) - 1); renderList(); } }
     }).catch(err => toast(errMsg(err), true));
   }
   if (rep) {
