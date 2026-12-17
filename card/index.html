@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027–2031 대학발전계획(안) 한눈에 보기 | 울산과학대학교</title>
+<meta name="description" content="울산과학대학교 2027–2031 대학발전계획(안)을 카드뉴스로 소개합니다. 읽어 보시고 설문으로 의견을 남겨 주세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027–2031 대학발전계획(안) 한눈에 보기">
+<meta property="og:description" content="울산과학대학교의 다음 5년 계획을 소개합니다. 읽어 보시고 의견을 남겨 주세요.">
+<meta property="og:image" content="https://jtstep2-bit.github.io/UCplan/card/01.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F5DA8'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EUC%3C/text%3E%3C/svg%3E">
+<style>
+  /* ===== 여기만 고치면 됩니다 ===== */
+  /* 설문 주소는 아래 script의 SURVEY_URL에 넣으세요. */
+  :root{--blue:#2F5DA8;--ink:#1F2933;--bg:#EEF1F5}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%;word-break:keep-all}
+  header{background:#fff;padding:18px 18px 14px;text-align:center;border-bottom:1px solid #DDE3EA}
+  header .s{font-size:13px;color:#52606D;margin:0 0 4px}
+  header h1{font-size:19px;margin:0;line-height:1.35}
+  header p{font-size:13.5px;color:#52606D;margin:8px 0 0;line-height:1.5}
+  main{max-width:720px;margin:0 auto;padding:14px 12px 110px}
+  .card{margin:0 0 14px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(20,30,50,.10)}
+  .card img{display:block;width:100%;height:auto}
+  .no{font-size:12px;color:#7B8794;text-align:right;margin:-8px 4px 14px}
+  .empty{background:#fff;border-radius:12px;padding:28px 18px;text-align:center;color:#52606D;font-size:14px;line-height:1.6}
+  .more{display:block;text-align:center;font-size:14px;color:var(--blue);margin:6px 0 0;text-decoration:none}
+  .cta{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(238,241,245,0),var(--bg) 30%)}
+  .cta a{display:block;max-width:520px;margin:0 auto;background:var(--blue);color:#fff;text-align:center;font-size:17px;font-weight:700;padding:15px;border-radius:12px;text-decoration:none;box-shadow:0 4px 14px rgba(47,93,168,.35)}
+  .cta small{display:block;font-weight:400;font-size:12.5px;opacity:.85;margin-top:2px}
+</style>
+</head>
+<body>
+<header>
+  <p class="s">울산과학대학교</p>
+  <h1>2027–2031 대학발전계획(안)<br>한눈에 보기</h1>
+  <p>아래로 넘기며 읽어 보시고, 맨 아래 버튼으로 의견을 남겨 주세요.</p>
+</header>
+<main id="cards"><div class="empty" id="loading">카드뉴스를 불러오는 중입니다…</div></main>
+<div class="cta"><a id="go" href="#">설문 참여하기<small>약 3분 · 익명</small></a></div>
+<script>
+  // ===== 설정 =====
+  var SURVEY_URL = 'https:' + '/' + '/naver.me/XXXXXXX';   // 네이버 폼 주소로 바꾸세요
+  var PDF_URL = 'https:' + '/' + '';  // 전문 보기(원치 않으면 '' 로)
+  var MAX = 30;  // 01.png ~ 30.png 까지 차례로 찾아서 있는 것만 보여 줍니다 (png 없으면 jpg)
+
+  document.getElementById('go').href = SURVEY_URL;
+  var box = document.getElementById('cards'), n = 0;
+  function pad(i){ return (i < 10 ? '0' : '') + i; }
+  function load(i, ext){
+    if (i > MAX) return done();
+    var img = new Image();
+    img.alt = '카드뉴스 ' + i + '번';
+    img.onload = function(){
+      if (n === 0) box.innerHTML = '';
+      n++;
+      var d = document.createElement('div'); d.className = 'card'; d.appendChild(img); box.appendChild(d);
+      var c = document.createElement('div'); c.className = 'no'; c.setAttribute('data-i', n); box.appendChild(c);
+      load(i + 1, 'png');
+    };
+    img.onerror = function(){ if (ext === 'png') load(i, 'jpg'); else done(); };
+    img.src = pad(i) + '.' + ext;
+  }
+  function done(){
+    if (!n) { box.innerHTML = '<div class="empty">카드뉴스를 준비 중입니다.</div>'; return; }
+    [].forEach.call(document.querySelectorAll('.no'), function(e){ e.textContent = e.getAttribute('data-i') + ' / ' + n; });
+    if (PDF_URL) { var a = document.createElement('a'); a.className = 'more'; a.href = PDF_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '발전계획(안) 전문 보기 (PDF)'; box.appendChild(a); }
+  }
+  load(1, 'png');
+</script>
+</body>
+</html>
