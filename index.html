@@ -767,7 +767,7 @@ table.yr td.sum{text-align:center;font-weight:600;background:var(--paper);min-wi
 </head>
 <body>
 <header>
-  <div><h1>차기 대학발전계획 과제정의서 <span class="ver" title="화면 버전 — 배포가 최신인지 확인용">v10.41</span></h1><div class="sub">2027–2031 추진과제별 과제정의서를 작성합니다. 현행 과제의 목표와 달성 결과를 옆에서 참고하세요.</div></div>
+  <div><h1>차기 대학발전계획 과제정의서 <span class="ver" title="화면 버전 — 배포가 최신인지 확인용">v10.42</span></h1><div class="sub">2027–2031 추진과제별 과제정의서를 작성합니다. 현행 과제의 목표와 달성 결과를 옆에서 참고하세요.</div></div>
   <div class="hdr-r"><button type="button" class="btn ghost helpbtn" id="helpBtn" title="데모 영상과 사용 가이드">▶ 사용법</button>
   <button type="button" class="btn ghost admbtn" id="admBtn" title="검토·승인 등 관리 기능">관리자</button>
   <label class="deptpick">부서 <select id="dept"><option value="">전체 부서</option></select></label></div>
@@ -872,6 +872,7 @@ P0.then(b => { tmark(BOOT ? '저장된 데이터로 표시' : '데이터 도착'
     if (INITIAL_PID && (S.list || []).some(p => p.pid === INITIAL_PID)) openPush(INITIAL_PID); else if (!S.pid) renderHome();
     tmark('체계표 표시 완료');
     if (BOOT) refreshBoot();
+    prefetchDetails();
     if (RV()) { $('#helpBtn').textContent = '▶ 검토 방법'; let seen = false; try { seen = localStorage.getItem('devplan:tour') === '1'; } catch (e) {} if (!seen && !S.pid) setTimeout(() => tourGo(0), 600); }
   });
 }).catch(e => toast(errMsg(e), true));
@@ -1313,17 +1314,39 @@ function goHome(){ if (S.pid || !$('#drw')) { if (!leaveOk()) return false; S.di
 
 // ---------- 추진과제 화면 ----------
 let pushSeq = 0;   // 화면 전환 번호: 가장 마지막에 요청한 화면의 응답만 그린다
+/* ---------- 추진과제 화면 미리 받아 두기: 체계표가 뜬 뒤 29개를 한 번에 받아 두고, 누르면 바로 연다 ---------- */
+const DC_KEY = 'devplan:details';
+let DC = (() => { try { const j = JSON.parse(localStorage.getItem(DC_KEY) || 'null'); return j && Date.now() - j.at < 864e5 ? j.d : {}; } catch (e) { return {}; } })();
+const saveDC = () => { try { localStorage.setItem(DC_KEY, JSON.stringify({ at: Date.now(), d: DC })); } catch (e) {} };
+function prefetchDetails(){ setTimeout(() => run('apiAllDetails', S.dept, S.adm || '').then(m => { if (m && typeof m === 'object') { DC = m; saveDC(); } }).catch(() => {}), 1200); }
+/* 미리 받아 둔 데이터를 지금 고른 부서·관리자 기준으로 맞춘다(편집·답변 가능 여부) */
+function personalizeD(d){
+  d = JSON.parse(JSON.stringify(d)); const dept = S.dept, adm = isAdm();
+  d.push.isRep = !!dept && d.push.repCode === dept; d.push.canReply = adm || d.push.isRep;
+  (d.tasks || []).forEach(t => { t.editable = !!dept && (t.deptCodes || []).indexOf(dept) >= 0; t.canReply = adm || t.editable; });
+  return d;
+}
+const stamps = d => JSON.stringify([d.push.updated, (d.tasks || []).map(t => t.updated + '|' + (t.memos || []).length)]);
 function openPush(pid, quiet){
   S.pid = pid;
   const seq = ++pushSeq, dept = S.dept;
+  let fromCache = false;
   document.querySelectorAll('.item').forEach(el => el.setAttribute('aria-current', el.dataset.id === pid));
   if ($('#homeBtn')) $('#homeBtn').setAttribute('aria-current', 'false');
-  if (!quiet) { S.detail = null; $('#detail').innerHTML = '<div class="loading">과제정의서를 불러오는 중입니다</div>'; }
+  if (!quiet && DC[pid]) { fromCache = true; S.detail = personalizeD(DC[pid]); resetDirty(); renderDetail(false); showDraftBar(); }
+  else if (!quiet) { S.detail = null; $('#detail').innerHTML = '<div class="loading">과제정의서를 불러오는 중입니다</div>'; }
   return run('apiPushDetail', pid, dept, S.adm || '').then(d => {
     // 응답을 기다리는 사이 다른 추진과제·체계표·부서로 옮겼으면, 늦게 온 이전 응답은 버린다
     if (seq !== pushSeq || S.pid !== pid || S.dept !== dept) return;
+    DC[pid] = d; saveDC();
+    if (fromCache) {
+      const changed = stamps(d) !== stamps(S.detail) || JSON.stringify([d.push.reviews, d.tasks.map(t => t.reviews)]) !== JSON.stringify([S.detail.push.reviews, S.detail.tasks.map(t => t.reviews)]);
+      if (!changed) { S.detail = d; return; }
+      if (S.dirty) { if (stamps(d) !== stamps(S.detail)) toast('그사이 다른 사용자가 이 추진과제를 수정했습니다. 저장할 때 겹치는 부분을 확인해 드립니다'); return; }
+      const y = $('#detail').scrollTop; S.detail = d; resetDirty(); renderDetail(true); showDraftBar(); $('#detail').scrollTop = y; return;
+    }
     S.detail = d; resetDirty(); renderDetail(!!quiet); showDraftBar();
-  }).catch(e => { if (seq === pushSeq) toast(errMsg(e), true); });
+  }).catch(e => { if (seq === pushSeq && !fromCache) toast(errMsg(e), true); });
 }
 
 const splitEv = t => String(t||'').split(/\n+/).map(x => x.replace(/^\s*[●•·\-]\s*/, '').trim()).filter(Boolean);
