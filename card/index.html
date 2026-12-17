@@ -8,12 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="2027–2031 대학발전계획(안) 한눈에 보기">
 <meta property="og:description" content="울산과학대학교의 다음 5년 계획을 소개합니다. 읽어 보시고 의견을 남겨 주세요.">
-<meta property="og:image" content="https://jtstep2-bit.github.io/UCplan/card/01.png">
+<meta property="og:image" content="https://jtstep2-bit.github.io/UCplan/card/01%20%ED%91%9C%EC%A7%80.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F5DA8'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EUC%3C/text%3E%3C/svg%3E">
 <style>
   /* ===== 여기만 고치면 됩니다 ===== */
   /* 설문 주소는 아래 script의 SURVEY_URL에 넣으세요. */
-  :root{--blue:#2F5DA8;--ink:#1F2933;--bg:#EEF1F5}
+  :root{--blue:#005A63;--orange:#F5A22D;--ink:#1F2933;--bg:#EEF1F5}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%;word-break:keep-all}
   header{background:#fff;padding:18px 18px 14px;text-align:center;border-bottom:1px solid #DDE3EA}
@@ -23,11 +23,11 @@
   main{max-width:720px;margin:0 auto;padding:14px 12px 110px}
   .card{margin:0 0 14px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(20,30,50,.10)}
   .card img{display:block;width:100%;height:auto}
-  .no{font-size:12px;color:#7B8794;text-align:right;margin:-8px 4px 14px}
+  .no{display:none}  /* 카드 안에 이미 쪽 번호가 있어 숨김 */
   .empty{background:#fff;border-radius:12px;padding:28px 18px;text-align:center;color:#52606D;font-size:14px;line-height:1.6}
   .more{display:block;text-align:center;font-size:14px;color:var(--blue);margin:6px 0 0;text-decoration:none}
   .cta{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(238,241,245,0),var(--bg) 30%)}
-  .cta a{display:block;max-width:520px;margin:0 auto;background:var(--blue);color:#fff;text-align:center;font-size:17px;font-weight:700;padding:15px;border-radius:12px;text-decoration:none;box-shadow:0 4px 14px rgba(47,93,168,.35)}
+  .cta a{display:block;max-width:520px;margin:0 auto;background:var(--orange);color:var(--blue);text-align:center;font-size:17px;font-weight:700;padding:15px;border-radius:12px;text-decoration:none;box-shadow:0 4px 14px rgba(0,60,66,.30)}
   .cta small{display:block;font-weight:400;font-size:12.5px;opacity:.85;margin-top:2px}
 </style>
 </head>
@@ -42,32 +42,42 @@
 <script>
   // ===== 설정 =====
   var SURVEY_URL = 'https:' + '/' + '/naver.me/XXXXXXX';   // 네이버 폼 주소로 바꾸세요
-  var PDF_URL = 'https:' + '/' + '';  // 전문 보기(원치 않으면 '' 로)
-  var MAX = 30;  // 01.png ~ 30.png 까지 차례로 찾아서 있는 것만 보여 줍니다 (png 없으면 jpg)
+  var PDF_URL = '';  // 전문 PDF 링크를 붙이려면 주소를 넣으세요 (비워 두면 링크 없음)
+  // 보여 줄 카드 파일 이름 (이 폴더에 올린 이름 그대로, 보여 줄 순서대로)
+  var FILES = [
+    '01 표지.png',
+    '02 왜 지금인가.png',
+    '03 강점과 한 걸음 더.png',
+    '04 한눈에 보기.png',
+    '05 재학생 무엇이 달라지나.png',
+    '06 지역사회 무엇이 달라지나.png',
+    '07 의견 참여.png'
+  ];
 
   document.getElementById('go').href = SURVEY_URL;
   var box = document.getElementById('cards'), n = 0;
-  function pad(i){ return (i < 10 ? '0' : '') + i; }
-  function load(i, ext){
-    if (i > MAX) return done();
+  function load(i){
+    if (i >= FILES.length) return done();
     var img = new Image();
-    img.alt = '카드뉴스 ' + i + '번';
+    img.alt = '카드뉴스 ' + (i + 1) + '번';
     img.onload = function(){
       if (n === 0) box.innerHTML = '';
       n++;
       var d = document.createElement('div'); d.className = 'card'; d.appendChild(img); box.appendChild(d);
       var c = document.createElement('div'); c.className = 'no'; c.setAttribute('data-i', n); box.appendChild(c);
-      load(i + 1, 'png');
+      load(i + 1);
     };
-    img.onerror = function(){ if (ext === 'png') load(i, 'jpg'); else done(); };
-    img.src = pad(i) + '.' + ext;
+    img.onerror = function(){ load(i + 1); };   // 이름이 틀린 파일은 건너뜀
+    img.src = encodeURI(FILES[i]);
   }
   function done(){
     if (!n) { box.innerHTML = '<div class="empty">카드뉴스를 준비 중입니다.</div>'; return; }
     [].forEach.call(document.querySelectorAll('.no'), function(e){ e.textContent = e.getAttribute('data-i') + ' / ' + n; });
+    var last = box.querySelectorAll('.card'); last = last[last.length - 1];
+    if (last) { var a0 = document.createElement('a'); a0.href = SURVEY_URL; a0.setAttribute('aria-label', '설문 참여하기'); last.parentNode.insertBefore(a0, last); a0.appendChild(last); a0.style.display = 'block'; a0.style.textDecoration = 'none'; }
     if (PDF_URL) { var a = document.createElement('a'); a.className = 'more'; a.href = PDF_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '발전계획(안) 전문 보기 (PDF)'; box.appendChild(a); }
   }
-  load(1, 'png');
+  load(0);
 </script>
 </body>
 </html>
