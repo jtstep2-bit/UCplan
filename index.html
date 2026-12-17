@@ -374,6 +374,26 @@ li[data-x]{transition:opacity .15s,background .15s} .sw .sst{margin:3px 0 0 34px
 .htop .fbar{margin:6px 0 0;padding:4px 10px}
 .pl .ph{top:var(--htop,0px)!important}
 .drw.wide{width:min(1600px,100vw)}
+/* 읽기 화면 (초안검토): 기존 틀 안에서 펼친 내용만 과제정의서 서식 */
+.paper{background:#fff;border:1px solid #DDE3EA;border-radius:6px;padding:16px 22px 18px;font-size:14px;line-height:1.65;min-width:0;margin-top:8px}
+.paper h4{font-size:14px;margin:16px 0 7px;padding-left:8px;border-left:4px solid #2F5DA8} .paper h4:first-child,.paper .rdirs+h4{margin-top:4px}
+.paper table{border-collapse:collapse;width:100%} .rg th,.rg td{border:1px solid #B8C2CC;padding:6px 9px;font-size:13.5px;vertical-align:middle}
+.rdirs{font-size:12.5px;color:var(--ink2);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.rg th{background:#F3F5F8;font-weight:600;text-align:center} .rg td{text-align:center} .rg td.l{text-align:left;line-height:1.6} .rg.fx{table-layout:fixed} .rg .rl{text-align:left;font-weight:600} .rg .rl small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px}
+.rg .num{font-variant-numeric:tabular-nums} .rg .b,.rg td.b{font-weight:700}
+.racts{margin:0;padding-left:22px} .racts li{margin:2px 0}
+.rnote{background:#FAFBFC;border:1px solid #E3E7EC;border-radius:6px;padding:8px 12px;font-size:13.5px;line-height:1.65}
+.rdmeta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2)} .rdmeta b{color:var(--ink)}
+.rdp{line-height:1.75;white-space:pre-line}
+.paper.rbg{max-width:none}
+@media (min-width:1000px){
+  .tgrid:has(>.inp .paper){display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,24vw,330px)}
+  .tgrid:has(>.inp .paper)>.inp{min-width:0}
+  .tgrid:has(>.inp .paper)>.tref{border-left:1px solid var(--line2);min-width:0}
+  .tgrid:has(>.inp .paper) .trefin{position:sticky;top:calc(var(--barh,150px) + 8px);max-height:calc(100vh - var(--hdrh,66px) - var(--barh,150px) - 28px);overflow:auto;padding:10px 12px 14px}
+  .tgrid:has(>.inp .paper) .rvbox .r{flex-wrap:wrap}
+}
+.rdir{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .pdfb{margin-left:10px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:14px;padding:2px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;vertical-align:3px} .pdfb:hover{background:var(--blue);color:#fff}
 .pdfwrap{padding:0!important;flex:1;display:flex} .pdfwrap iframe{flex:1;width:100%;border:0;min-height:70vh}
 #tourO{position:fixed;inset:0;z-index:80}
@@ -769,7 +789,7 @@ table.yr td.sum{text-align:center;font-weight:600;background:var(--paper);min-wi
 </head>
 <body>
 <header>
-  <div><h1>차기 대학발전계획 과제정의서 <span class="ver" title="화면 버전 — 배포가 최신인지 확인용">v10.44</span></h1><div class="sub">2027–2031 추진과제별 과제정의서를 작성합니다. 현행 과제의 목표와 달성 결과를 옆에서 참고하세요.</div></div>
+  <div><h1>차기 대학발전계획 과제정의서 <span class="ver" title="화면 버전 — 배포가 최신인지 확인용">v10.45</span></h1><div class="sub">2027–2031 추진과제별 과제정의서를 작성합니다. 현행 과제의 목표와 달성 결과를 옆에서 참고하세요.</div></div>
   <div class="hdr-r"><button type="button" class="btn ghost helpbtn" id="helpBtn" title="데모 영상과 사용 가이드">▶ 사용법</button>
   <button type="button" class="btn ghost admbtn" id="admBtn" title="검토·승인 등 관리 기능">관리자</button>
   <label class="deptpick">부서 <select id="dept"><option value="">전체 부서</option></select></label></div>
@@ -1215,7 +1235,7 @@ const TOUR = [
   { sel: '.pl .glk', t: '발전목표 살펴보기', b: '각 발전목표 문장 끝의 <b>목표 개요 ›</b>를 누르면 목표 설명과 핵심과제가 열립니다.' },
   { sel: '.sg .snb', t: '발전전략 살펴보기', b: '발전전략을 누르면 <b>추진배경</b>(현황·추진 방향)과 소속 추진과제·실행과제가 오른쪽에 열립니다.' },
   { sel: '#drw .drv', t: '검토의견 남기기', b: '열린 창 아래쪽이 <b>검토의견</b> 칸입니다.<br>① 의견을 적고 ② 검토 주체(행정부서·학부(과)·자문단·위원회)를 고른 뒤 ③ 작성자 이름을 넣고 <b>의견 등록</b>을 누르면 끝입니다.', pre: () => { const b = document.querySelector('.sg .snb'); if (b) openDrw('S', b.dataset.st); }, post: closeDrw, place: 'left' },
-  { sel: '.pp', t: '추진과제 상세 보기', b: '추진과제 이름을 누르면 상세 화면으로 갑니다. <b>추진과제 개요</b>와 <b>실행과제</b> 칸마다 오른쪽에 같은 검토의견 칸이 있어, 해당 내용 바로 옆에 의견을 남길 수 있습니다.' },
+  { sel: '.pp', t: '추진과제 상세 보기', b: '추진과제 이름을 누르면 상세 화면으로 갑니다. 실행과제 제목을 눌러 펼치면 한글 원고와 같은 서식의 <b>과제정의서</b>가 보이고, 바로 오른쪽 <b>검토의견</b> 칸에 의견을 남길 수 있습니다.' },
 ];
 let tourI = -1;
 function tourEnd(){ const s = TOUR[tourI]; if (s && s.post) s.post(); tourI = -1; const o = $('#tourO'); if (o) o.remove(); try { localStorage.setItem('devplan:tour', '1'); } catch (e) {} }
@@ -1708,6 +1728,40 @@ function measureSticky(){
   if (hd) document.documentElement.style.setProperty('--hdrh', hd.offsetHeight + 'px');
 }
 window.addEventListener('resize', measureSticky);
+/* ---------- 초안검토 단계의 읽기 화면: 한글 원고의 실행과제 쪽과 같은 순서·모양으로 보여 준다 ---------- */
+function readMode(){ return RV() && !(isAdm() && S.editMode); }
+const rdLines = t => String(t || '').split('\n').map(x => x.replace(/^\s*(\d+[.)]|[-·•])\s*/, '').trim()).filter(Boolean);
+/** 읽기 화면: 실행과제를 펼치면 보이는 과제정의서 서식 (한글 원고 순서) */
+function readTaskHtml(t){
+  const v = t.values || {}, Y = S.init.years || [2027,2028,2029,2030,2031];
+  const fin = Y.map(y => num(v[`재정_${y}(백만원)`])), fs = fin.filter(n => n !== null);
+  let goal = ''; if (v['지표유형'] === '누적형') { const ns = Y.map(y => num(v['목표_'+y])).filter(n => n !== null); goal = ns.length ? fmt(ns.reduce((a,b)=>a+b,0)) : ''; } else goal = v['목표_2031'] || '';
+  const acts = rdLines(v['주요 실행계획 활동']), defs = String(v['지표 정의(산식·측정방법)'] || '').trim();
+  return `<div class="paper">
+    <h4>주요 실행계획 활동</h4>${acts.length ? `<ol class="racts">${acts.map(a => `<li>${esc(a)}</li>`).join('')}</ol>` : '<p class="hint">미작성</p>'}
+    <h4>성과지표</h4><table class="rg"><colgroup><col style="width:34%"><col></colgroup><tr><th>성과지표</th><th>지표 정의(산식·측정방법)</th></tr>
+      <tr><td class="l b">${esc(v['성과지표'] || '')}${v['단위'] || v['지표유형'] ? `<div class="hint">(${esc([v['단위'], v['지표유형']].filter(Boolean).join(' · '))})</div>` : ''}</td><td class="l">${defs ? esc(defs).replace(/\n/g, '<br>') : ''}</td></tr></table>
+    <h4>연차별 로드맵 및 목표</h4><table class="rg fx"><colgroup><col style="width:16%"></colgroup><tr><th>구분</th>${Y.map(y => `<th>${esc(y)}</th>`).join('')}<th>합계</th></tr>
+      <tr><th class="rl">로드맵<small>대표 활동</small></th>${Y.map(y => `<td>${esc(v['로드맵_'+y] || '')}</td>`).join('')}<td>–</td></tr>
+      <tr><th class="rl">성과지표 목표${v['단위'] ? `<small>(${esc(v['단위'])})</small>` : ''}</th>${Y.map(y => `<td>${esc(v['목표_'+y] || '')}</td>`).join('')}<td class="b">${esc(String(goal))}</td></tr>
+      <tr><th class="rl">재정투입<small>(백만 원)</small></th>${fin.map(n => `<td class="num">${n === null ? '' : fmt(n)}</td>`).join('')}<td class="num b">${fs.length ? fmt(fs.reduce((a,b)=>a+b,0)) : ''}</td></tr></table>
+    ${String(v['비고'] || '').trim() ? `<h4>비고</h4><div class="rnote">${esc(v['비고']).replace(/\n/g, '<br>')}</div>` : ''}</div>`;
+}
+function pushDirs(){
+  const d = S.detail, li = (S.list || []).find(x => x.pid === d.push.pid) || {}, o = {};
+  Object.keys(li.dirs || {}).forEach(k => o[k] = 1);
+  if (!Object.keys(o).length) d.tasks.forEach(t => (t.dirs || []).forEach(k => o[k] = 1));
+  return Object.keys(o).sort();
+}
+function readPushHtml(p){
+  const ds = pushDirs();
+  return `<div class="paper">
+    <div class="rdmeta"><span><b>대표부서</b> ${esc(p.repName || '')}</span>${p['예산유형'] ? `<span><b>예산 유형</b> ${esc(p['예산유형'])}</span>` : ''}</div>
+    ${ds.length ? `<h4>연계 핵심방향</h4><div class="rdir">${ds.map(k => `<span>${dn(k, true)}</span>`).join('')}</div>` : ''}
+    <h4>추진과제 내용</h4><div class="rdp">${esc(p['추진과제 내용'] || '')}</div>
+    ${p['협조부서'] ? `<h4>협조부서</h4><div class="rdp">${esc(p['협조부서'])}</div>` : ''}
+    ${p['기대효과'] ? `<h4>기대효과</h4><div class="rdp">${esc(p['기대효과'])}</div>` : ''}</div>`;
+}
 function renderDetail(keep){
   const d = S.detail, p = d.push, prRO = !p.isRep ? 'readonly' : '';
   const bt = (p['예산유형']||'').split(',').map(s=>s.trim()).filter(Boolean);
@@ -1717,13 +1771,13 @@ function renderDetail(keep){
       <div class="path">${esc(p.strategyCode)}. ${esc(p.strategy)}</div>
       <h2>${esc(p.no)} ${esc(p.name)}</h2>
       <div class="dstat">${p.deptStatus.map(x => RV() ? `<span>${esc(x.name)}${x.role==='대표'?' (대표)':''}</span>` : `<span class="s-${esc(x.view || x.status)}">${esc(x.name)}${x.role==='대표'?' (대표)':''} ${esc(x.view || x.status)}</span>`).join('')}</div>
-      ${(() => { const c = {}; d.tasks.forEach(t => t.dirs.forEach(x => c[x] = (c[x]||0)+1)); const ks = Object.keys(c).sort();
+      ${readMode() ? (pushDirs().length ? `<div class="dirline"><span class="lab">연계 핵심방향</span>${pushDirs().map(k => `<span class="it">${dn(k, true)}</span>`).join('')}</div>` : '') : (() => { const c = {}; d.tasks.forEach(t => t.dirs.forEach(x => c[x] = (c[x]||0)+1)); const ks = Object.keys(c).sort();
         return ks.length ? `<div class="dirline"><span class="lab">내재 핵심방향</span>${ks.map(k => `<span class="it">${dn(k, true)} <span class="hint">실행과제 ${c[k]}</span></span>`).join('')}</div>` : ''; })()}
       <nav class="steps"><a href="#s1">1 추진과제 개요</a><a href="#s2">2 실행과제</a><a href="#s3">3 도출배경</a></nav></div>
     <div class="acts"><span class="dirty" id="dirtyMark" hidden>저장 안 됨</span>
-      <button class="btn ghost" id="linkBtn" title="이 추진과제로 바로 오는 링크를 복사합니다">링크 복사</button>
+      ${RV() && isAdm() ? (readMode() ? '<button type="button" class="btn ghost" data-edit-mode>편집 화면</button>' : '<button type="button" class="btn ghost" data-read-mode>읽기 화면</button>') : ''}<button class="btn ghost" id="linkBtn" title="이 추진과제로 바로 오는 링크를 복사합니다">링크 복사</button>
       <button class="btn ghost" id="pvBtn">서식 미리보기</button>
-      ${canEditAny ? '<button class="btn" id="saveBtn">저장</button>' : ''}
+      ${canEditAny && !readMode() ? '<button class="btn" id="saveBtn">저장</button>' : ''}
       ${!mine || RV() || mine.status === '검토완료' ? '' : mine.status === '작성완료' ? '<button class="btn undo" id="doneBtn" data-done="0">작성완료 취소</button>' : '<button class="btn done" id="doneBtn" data-done="1">작성완료</button>'}</div></div>`;
   if (!RV() && mine && mine.status === '검토완료') h += `<div class="notice ok"><div><b>기획팀 검토가 완료되었습니다.</b>${esc(S.init.signMessage)}${mine.comment ? `<br>검토의견: ${esc(mine.comment)}` : ''}</div><button class="btn" id="signPv">제출용 서식 출력</button></div>`;
   if (mine && mine.status === '보완요청') h += `<div class="notice warn" style="display:block"><b>기획팀 의견이 있습니다.</b> ${esc(mine.comment)}<br><span class="hint" style="color:inherit">확인해서 고친 뒤 [작성완료]를 다시 눌러 주세요.</span></div>`;
@@ -1745,12 +1799,12 @@ function renderDetail(keep){
           <span class="tcode">개요</span><span class="tnm">${esc(p.no)} ${esc(p.name)}</span>
           <span class="tdept">대표부서 ${esc(p.repName)}</span><span data-rvcnt="">${rvChip(p.reviews)}</span>
           <span class="ttog"><span class="op">펼치기 ▾</span><span class="cl">접기 ▴</span></span></summary><div class="tgrid"><div class="inp"><div class="inhd"><span class="k">차기 2027–2031 추진과제 개요 (초안)</span><span class="n">${esc(p.no)} ${esc(p.name)}</span><span class="hint">대표부서 ${esc(p.repName)}</span></div>
-          <div class="fgrid">${s1fields}</div>
+          ${readMode() ? readPushHtml(p) : `<div class="fgrid">${s1fields}</div>`}
           <details class="refmin"><summary><b>참고자료</b> · 현행 계획</summary><div class="rmin">${planRefHtml(d)}</div></details></div>
         <div class="tref"><div class="trefin">${rvBoxHtml('', p.reviews, p.canReply)}</div></div></div></details>`
       : `<div class="s1grid"><div class="box fgrid">${s1fields}</div><div class="s1ref">${planRefHtml(d)}</div></div>`}</div>`;
   h += `<div class="sec" id="s2"><h3><span class="n">2</span>실행과제 ${d.tasks.length}건 <span class="tall"><button type="button" class="toggle" data-all="1">모두 펼치기</button> <button type="button" class="toggle" data-all="0">모두 접기</button></span></h3>
-    <p class="lead">파란 표지가 우리 부서 과제입니다. 제목을 눌러 펼쳐 작성하고 저장하세요.</p>`;
+    <p class="lead">${readMode() ? '제목을 눌러 펼치면 과제정의서가 보입니다. 의견은 오른쪽 검토의견 칸에 남겨 주세요.' : '파란 표지가 우리 부서 과제입니다. 제목을 눌러 펼쳐 작성하고 저장하세요.'}</p>`;
   const myTaskCount = d.tasks.filter(t => t.editable).length;
   d.tasks.forEach(t => {
     const olds = t.links.filter(l => l.old);
@@ -1761,7 +1815,7 @@ function renderDetail(keep){
       <span class="tfrom">${esc(from)}</span>${RV() ? `<span data-rvcnt="${esc(t.id)}">${rvChip(t.reviews)}</span>` : ''}${RV() ? '' : `<span class="mcnt" data-mcnt="${esc(t.id)}">${(t.memos || []).length ? `메모 ${(t.memos || []).length}` : ''}</span><span class="svs" data-svs="${esc(t.id)}"></span>`}
       <span class="ttog"><span class="op">펼치기 ▾</span><span class="cl">접기 ▴</span></span></summary>
       ${shiftHtml(t)}
-      <div class="tgrid"><div class="inp"><div class="inhd"><span class="k">${RV() ? '차기 2027–2031 계획 (초안)' : '차기 2027–2031 계획 작성'}</span><span class="n">${esc(t.code)} ${esc(t.name)}</span><span class="hint">${esc(t.dept)}${t.editable ? '' : RV() && !isAdm() ? ' · 초안 검토 중(수정 불가)' : ' · 조회만 가능'}</span></div>${inputHtml(t)}${RV() ? '' : memoHtml(t)}
+      <div class="tgrid"><div class="inp"><div class="inhd"><span class="k">${readMode() ? '과제정의서 (초안)' : RV() ? '차기 2027–2031 계획 (초안)' : '차기 2027–2031 계획 작성'}</span><span class="n">${esc(t.code)} ${esc(t.name)}</span><span class="hint">${esc(t.dept)}${t.editable ? '' : RV() && !isAdm() ? ' · 초안 검토 중(수정 불가)' : ' · 조회만 가능'}</span></div>${readMode() ? readTaskHtml(t) : inputHtml(t)}${RV() ? '' : memoHtml(t)}
         ${RV() ? `<details class="refmin"><summary><b>참고자료</b> · 현행 과제 성과평가, 2025 혁신지원 집행 (작성 단계 자료)</summary><div class="rmin">${perfHtml(t)}${innovHtml(t)}</div></details>` : ''}</div>
       <div class="tref"><div class="trefin">${RV() ? rvBoxHtml(t.id, t.reviews, t.canReply) : `<div class="treft">참고자료 · 작성하면서 함께 보세요</div>${perfHtml(t)}${innovHtml(t)}`}</div></div></div></details>`;
   });
@@ -1779,7 +1833,7 @@ function renderDetail(keep){
   h += `<div class="sec" id="s3"><h3><span class="n">3</span>도출배경</h3>
     <p class="lead">실행과제를 모두 작성한 뒤 대표부서가 마지막에 작성합니다.</p>
     ${RV() ? `<details class="task taskd s3rv"><summary class="tsum"><span class="tcode">배경</span><span class="tnm">도출배경</span><span class="tdept">대표부서 ${esc(p.repName)}</span><span class="ttog"><span class="op">펼치기 ▾</span><span class="cl">접기 ▴</span></span></summary><div class="s3in">` : ''}
-    <div class="bg"><div>
+    ${readMode() ? `<div class="paper md rbg">${String(p['도출배경'] || '').trim() ? md(p['도출배경']) : '<p class="hint">미작성</p>'}</div>` : `<div class="bg"><div>
       ${p.isRep ? `<div class="aibox">
         <div class="aitip"><b>먼저 실행과제를 모두 작성·저장하세요.</b> 실행과제를 모두 채운 뒤 프롬프트를 만들어야 도출배경이 과제 내용과 맞게 나옵니다.</div>
         <div class="ready" id="ready"></div>
@@ -1791,7 +1845,7 @@ function renderDetail(keep){
       ${p.isRep ? `<div class="bgstat" id="bgstat"></div>` : ''}
       <details class="gd"><summary>도출배경 작성 가이드라인 (마크다운 형식)</summary><div class="guide">
         <pre>${esc(S.init.guide.template)}</pre><ol>${S.init.guide.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></div></details></div>
-      <div class="refs">${refs || '<div class="noold">연결된 현행 추진과제가 없습니다.</div>'}</div></div>${RV() ? '</div></details>' : ''}</div>`;
+      <div class="refs">${refs || '<div class="noold">연결된 현행 추진과제가 없습니다.</div>'}</div></div>`}${RV() ? '</div></details>' : ''}</div>`;
   if (isAdm()) h += reviewHtml(p);
   h += `<div class="dirtybar" id="dirtyBar" hidden role="status"><div><b>⚠ 저장하지 않은 변경이 있습니다<span id="dirtyWhat"></span></b><small>저장해야 시트에 반영되어 다른 부서·기획팀에게 보이고, 창을 닫아도 사라지지 않습니다.</small></div><button class="btn need" id="dirtySave" type="button">지금 저장</button></div>`;
   const y0 = $('#detail').scrollTop, open0 = keep ? [...document.querySelectorAll('#detail details')].map(x => x.open) : [];
@@ -1961,6 +2015,8 @@ function bindDetail(){
   const bgta = document.querySelector('[data-p="도출배경"]'); if (bgta) bgta.addEventListener('input', updateBgStat);
   document.querySelectorAll('.exb').forEach(b => b.addEventListener('click', () => toggleExample(b)));
   $('#linkBtn').addEventListener('click', copyLink);
+  const em = $('#detail [data-edit-mode]'); if (em) em.addEventListener('click', () => { S.editMode = true; renderDetail(true); });
+  const rm = $('#detail [data-read-mode]'); if (rm) rm.addEventListener('click', () => { if (S.dirty && !confirm('저장하지 않은 입력이 있습니다. 읽기 화면으로 돌아갈까요?')) return; S.editMode = false; resetDirty(); renderDetail(true); });
   document.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', () => document.querySelectorAll('details.taskd:not(.s1rv):not(.s3rv)').forEach(x => { x.open = b.dataset.all === '1'; })));
   document.querySelectorAll('.perf-close').forEach(b => b.addEventListener('click', () => { const d = b.closest('details'); d.open = false; d.scrollIntoView({ block: 'nearest' }); }));
   // 접힌 상태(5줄)에서 잘린 글에만 '전문 보기' 버튼을 띄운다. 성과평가 상자가 닫혀 있으면 높이를 잴 수 없으므로 펼칠 때 다시 잰다
