@@ -789,7 +789,7 @@ table.yr td.sum{text-align:center;font-weight:600;background:var(--paper);min-wi
 </head>
 <body>
 <header>
-  <div><h1>차기 대학발전계획 과제정의서 <span class="ver" title="화면 버전 — 배포가 최신인지 확인용">v10.45</span></h1><div class="sub">2027–2031 추진과제별 과제정의서를 작성합니다. 현행 과제의 목표와 달성 결과를 옆에서 참고하세요.</div></div>
+  <div><h1>차기 대학발전계획 과제정의서 <span class="ver" title="화면 버전 — 배포가 최신인지 확인용">v10.46</span></h1><div class="sub">2027–2031 추진과제별 과제정의서를 작성합니다. 현행 과제의 목표와 달성 결과를 옆에서 참고하세요.</div></div>
   <div class="hdr-r"><button type="button" class="btn ghost helpbtn" id="helpBtn" title="데모 영상과 사용 가이드">▶ 사용법</button>
   <button type="button" class="btn ghost admbtn" id="admBtn" title="검토·승인 등 관리 기능">관리자</button>
   <label class="deptpick">부서 <select id="dept"><option value="">전체 부서</option></select></label></div>
@@ -1762,6 +1762,14 @@ function readPushHtml(p){
     ${p['협조부서'] ? `<h4>협조부서</h4><div class="rdp">${esc(p['협조부서'])}</div>` : ''}
     ${p['기대효과'] ? `<h4>기대효과</h4><div class="rdp">${esc(p['기대효과'])}</div>` : ''}</div>`;
 }
+/** 초안검토 단계: 작성은 도출배경을 마지막에 했지만, 읽을 때는 원고처럼 도출배경 → 추진과제 개요 → 실행과제 순서로 보여 준다 */
+function orderForReview(){
+  const s1 = $('#s1'), s2 = $('#s2'), s3 = $('#s3'); if (!s1 || !s2 || !s3) return;
+  s1.parentNode.insertBefore(s3, s1);
+  [[s3, 1], [s1, 2], [s2, 3]].forEach(([sec, n]) => { const x = sec.querySelector('h3 .n'); if (x) x.textContent = n; });
+  const nav = document.querySelector('#detail .steps');
+  if (nav) nav.innerHTML = '<a href="#s3">1 도출배경</a><a href="#s1">2 추진과제 개요</a><a href="#s2">3 실행과제</a>';
+}
 function renderDetail(keep){
   const d = S.detail, p = d.push, prRO = !p.isRep ? 'readonly' : '';
   const bt = (p['예산유형']||'').split(',').map(s=>s.trim()).filter(Boolean);
@@ -1850,6 +1858,7 @@ function renderDetail(keep){
   h += `<div class="dirtybar" id="dirtyBar" hidden role="status"><div><b>⚠ 저장하지 않은 변경이 있습니다<span id="dirtyWhat"></span></b><small>저장해야 시트에 반영되어 다른 부서·기획팀에게 보이고, 창을 닫아도 사라지지 않습니다.</small></div><button class="btn need" id="dirtySave" type="button">지금 저장</button></div>`;
   const y0 = $('#detail').scrollTop, open0 = keep ? [...document.querySelectorAll('#detail details')].map(x => x.open) : [];
   $('#detail').innerHTML = h;
+  if (RV()) orderForReview();
   if (keep) { document.querySelectorAll('#detail details').forEach((x, i) => { if (open0[i]) x.open = true; }); $('#detail').scrollTop = y0; }
   else $('#detail').scrollTop = 0;
   bindDetail();
